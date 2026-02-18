@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÍCARO - EP Player</title>
+    <style>
+        body {
+            background-color: #008080;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 10px;
+        }
+        .window {
+            background-color: #c0c0c0;
+            width: 100%;
+            max-width: 400px;
+            border: 2px solid;
+            border-color: #fff #000 #000 #fff;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.5);
+        }
+        .title-bar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            padding: 4px 8px;
+            display: flex;
+            justify-content: space-between;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .window-body { padding: 15px; text-align: center; }
+        
+        .cover-art {
+            width: 100%; max-width: 250px;
+            border: 2px solid #808080; margin-bottom: 15px;
+        }
+
+        .player-screen {
+            background-color: #000; color: #0f0;
+            padding: 10px; margin-bottom: 15px;
+            border: 2px inset #dfdfdf;
+            font-family: 'Consolas', monospace; font-size: 14px;
+            text-align: left; min-height: 20px;
+        }
+
+        .track-list {
+            list-style: none; padding: 0; margin: 0;
+            border: 2px inset #dfdfdf; background: #fff;
+            text-align: left;
+        }
+        .track-item {
+            padding: 8px; cursor: pointer; border-bottom: 1px dotted #ccc; color: black;
+        }
+        .track-item:hover { background-color: #000080; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="window">
+        <div class="title-bar"><span>Winamp - ÍCARO.exe</span><span>X</span></div>
+        <div class="window-body">
+            <img src="portada.jpg" onerror="this.src='https://via.placeholder.com/300?text=Falta+Portada'" class="cover-art">
+
+            <div class="player-screen" id="screen-text">Dale click a un tema...</div>
+
+            <audio id="audio-player" controls style="width:100%; margin-bottom:15px;"></audio>
+
+            <ul class="track-list">
+                <li class="track-item" onclick="playSong('1.mp3', '1. Quién')">1. Quién</li>
+                <li class="track-item" onclick="playSong('2.mp3', '2. Cero Interés')">2. Cero Interés</li>
+                <li class="track-item" onclick="playSong('3.mp3', '3. Efecto Dominó')">3. Efecto Dominó</li>
+                <li class="track-item" onclick="playSong('4.mp3', '4. Efecto Extendido')">4. Efecto Dominó (EXT)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function playSong(file, name) {
+            var audio = document.getElementById('audio-player');
+            var screen = document.getElementById('screen-text');
+
+            screen.innerText = "Cargando: " + name + "...";
+            
+            audio.src = file;
+            
+            // INTENTAR REPRODUCIR
+            var playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    screen.innerText = "Reproduciendo: " + name;
+                })
+                .catch(error => {
+                    screen.innerText = "ERROR: No suena. Checa el nombre del archivo.";
+                });
+            }
+
+            // SI EL ARCHIVO NO EXISTE
+            audio.onerror = function() {
+                screen.innerText = "ERROR 404: No encuentro el archivo '" + file + "'";
+                screen.style.color = "red";
+            };
+        }
+    </script>
+</body>
+</html>
